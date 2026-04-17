@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NutriScan - Inteligência Artificial para Alimentos</title>
+    <!-- Google Fonts: Outfit for modern, rounded and dynamic look -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen active">
+        <div class="glowing-bg"></div>
+        <!-- Utilizando a logo.png enviada -->
+        <img src="logo.png" alt="NutriScan Logo" class="logo animate-logo" onerror="this.src='https://placehold.co/150x150/10B981/FFF?text=N'">
+        <h1 class="splash-text">NutriScan</h1>
+        <p class="splash-sub">A IA revelando o que tem na sua comida.</p>
+        <button id="start-btn" class="primary-btn pulse-glow">
+            <i data-lucide="scan-line"></i> Escanear Produto
+        </button>
+    </div>
+
+    <!-- Main App Interface -->
+    <div id="main-interface" class="main-interface hidden">
+        <header>
+            <img src="logo.png" alt="Logo mini" class="logo-mini" onerror="this.src='https://placehold.co/40x40/10B981/FFF?text=N'">
+            <h2>NutriScan</h2>
+        </header>
+
+        <!-- Scanner Container -->
+        <div class="scanner-container" id="scanner-container">
+            <div id="reader"></div>
+            <p class="instruction">Aponte a câmera para o código de barras para a IA analisar a fórmula</p>
+        </div>
+        
+        <!-- Loading State -->
+        <div class="loading-state hidden" id="loading">
+            <div class="spinner"></div>
+            <h3 class="loading-title">IA Analisando...</h3>
+            <p>Buscando ingredientes no banco de dados mundial</p>
+        </div>
+
+        <!-- Result Card -->
+        <div id="result-card" class="result-card hidden">
+            <div class="result-header">
+                <i id="result-icon" data-lucide="check-circle" class="result-icon"></i>
+                <h3 id="product-name">Nome do Produto</h3>
+            </div>
+            
+            <div class="classification-container">
+                <div class="classification-badge" id="classification-badge">
+                    Processado
+                </div>
+            </div>
+
+            <div class="ai-box">
+                <div class="ai-box-header">
+                    <i data-lucide="bot"></i>
+                    <span>Diagnóstico da IA:</span>
+                </div>
+                <p id="product-description" class="product-description">Descrição baseada no nível NOVA.</p>
+            </div>
+
+            <button id="scan-again-btn" class="secondary-btn">Escanear Outro Produto</button>
+        </div>
+
+        <!-- History Dashboard -->
+        <div id="history-dashboard" class="history-dashboard hidden">
+            <h3>📈 Seu Histórico</h3>
+            <div class="stats-container">
+                <div class="stat-box nat">
+                    <span id="count-natural">0</span>
+                    <label>Naturais</label>
+                </div>
+                <div class="stat-box proc">
+                    <span id="count-processed">0</span>
+                    <label>Processados</label>
+                </div>
+                <div class="stat-box ultra">
+                    <span id="count-ultra">0</span>
+                    <label>Ultras</label>
+                </div>
+            </div>
+            
+            <div class="history-list" id="history-list">
+                <!-- Itens injetados via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
